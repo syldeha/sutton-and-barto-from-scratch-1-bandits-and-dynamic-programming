@@ -114,8 +114,26 @@ def track_rewards_and_optimal_actions(true_values, n_steps, epsilon, rng):
 
     return rewards, optimal_flags
 
-# Step 7 - average_bandit_curves (not yet solved)
-# TODO: implement
+# Step 7 - average_bandit_curves
+def average_bandit_curves(k, n_runs, n_steps, epsilon, seed):
+    # TODO: Average reward and optimal-action curves over many independent bandit runs.
+    
+    
+    
+    avg_rewards = np.zeros(n_steps, dtype=float)
+    avg_optimal_flag = np.zeros(n_steps, dtype=float)
+    for n in range(n_runs) :
+        true_values = create_bandit_testbed(k,seed+n)
+        rng = np.random.default_rng(seed + n)
+ 
+        rewards, optimal_flag = track_rewards_and_optimal_actions(true_values,n_steps,epsilon,rng)
+        avg_rewards+=rewards
+        avg_optimal_flag+=optimal_flag
+
+
+    
+
+    return avg_rewards/n_runs, avg_optimal_flag/n_runs
 
 # Step 8 - apply_random_walk_drift (not yet solved)
 # TODO: implement
