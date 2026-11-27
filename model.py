@@ -153,8 +153,36 @@ def average_bandit_curves(k, n_runs, n_steps, epsilon, seed):
 # Step 13 - bandit_parameter_study (not yet solved)
 # TODO: implement
 
-# Step 14 - build_gridworld_mdp (not yet solved)
-# TODO: implement
+# Step 14 - build_gridworld_mdp
+def build_gridworld_mdp():
+    # TODO: Build the book's small gridworld MDP as a dynamics table...
+    n_states = 16 
+    n_actions = 4
+
+
+    P = [[[] for i in range(4)] for j in range(16)]
+    directions = [(-1,0), (0,1) , (1,0) , (0,-1)]
+
+    for s in range(n_states) : 
+        for a in range(n_actions) :
+            x, y = divmod(s,4)
+            if s in (0, 15) : 
+                P[s][a].append((1.0,s,0.0))
+                continue
+            dx , dy = directions[a]
+            nx, ny = x+dx, y+dy 
+            nx = min(max(0,nx),3)
+            ny = min(max(0,ny),3)
+            n_state = nx*4+ny
+
+            P[s][a].append((1.0,n_state,-1.0))
+
+
+    return {
+        "n_states": n_states,
+        "n_actions": n_actions,
+        "P": P
+    }
 
 # Step 15 - iterative_policy_evaluation (not yet solved)
 # TODO: implement
