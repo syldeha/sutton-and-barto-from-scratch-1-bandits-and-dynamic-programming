@@ -48,8 +48,19 @@ def sample_average_update(q_values, action_counts, action, reward):
 
     return q , counts
 
-# Step 4 - epsilon_greedy_action (not yet solved)
-# TODO: implement
+# Step 4 - epsilon_greedy_action
+def epsilon_greedy_action(q_values, epsilon, rng):
+    # TODO: Choose an action epsilon-greedily from the current value estimates.
+    values = rng.random()
+    k = len(q_values)
+
+    if values<epsilon : 
+        action = int(rng.integers(0,k))
+    else: 
+        action = np.argmax(q_values)
+
+
+    return action
 
 # Step 5 - run_bandit_episode (not yet solved)
 # TODO: implement
