@@ -33,8 +33,20 @@ def pull_arm(true_values, action, rng):
     
     return true_values[action] + rng.normal(0, 1)
 
-# Step 3 - sample_average_update (not yet solved)
-# TODO: implement
+# Step 3 - sample_average_update
+def sample_average_update(q_values, action_counts, action, reward):
+    # TODO: Update an action-value estimate incrementally from one new reward...
+    
+
+    q = q_values.copy()
+    counts = action_counts.copy()
+
+    counts[action]+=1
+    n = counts[action]
+
+    q[action] +=(reward-q[action])/n
+
+    return q , counts
 
 # Step 4 - epsilon_greedy_action (not yet solved)
 # TODO: implement
